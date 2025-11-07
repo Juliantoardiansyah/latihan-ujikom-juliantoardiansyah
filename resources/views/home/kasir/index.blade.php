@@ -1,0 +1,79 @@
+@extends('layouts.master')
+@section('content')
+<div class="container-fluid">
+	<!-- OVERVIEW -->
+	<div class="panel panel-headline">
+		<div class="panel-heading">
+			<h3 class="panel-title">Weekly Overview</h3>
+			<p class="panel-subtitle">Period: Oct 14, 2016 - Oct 21, 2016</p>
+		</div>
+
+	</div>
+	<!-- END OVERVIEW -->
+	<div class="row">
+		<div class="col-md-12">
+			<!-- RECENT PURCHASES -->
+			<div class="panel">
+				<div class="panel-heading">
+					<h3 class="panel-title">Recent Purchases</h3>
+					<div class="right">
+						<button type="button" class="btn-toggle-collapse"><i class="lnr lnr-chevron-up"></i></button>
+						<button type="button" class="btn-remove"><i class="lnr lnr-cross"></i></button>
+					</div>
+				</div>
+				<div class="panel-body no-padding">
+					<div class="container-fluid">
+					<table class="table table-striped" id="dataTable">
+						<thead>
+                            <h3>Simple Table
+                                <a class="btn btn-primary" href="{{ route('kasir.create') }}">Tambah Data Kasir</a>
+                            </h3>
+							<tr>
+								<th>No</th>
+								<th>Name</th>
+								<th>username</th>
+								<th>aksi</th>
+							</tr>
+						</thead>
+						<tbody>
+                            @foreach ($kasir as $u)
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+                                 <td>{{ $u->name }}</td>
+                                  <td>{{ $u->username }}</td>
+                                <td>
+                                    <a class="btn btn-warning" href="{{ route('kasir.edit', $u->id) }}">Edit</a>
+                                    <form action="{{ route('kasir.destroy', $u->id) }}" method="POST" style="display: inline;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger" onclick="return confirm('Yakin mau hapus data ini?')">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
+                             @endforeach
+                        </tbody>
+					</table>
+					</div>
+				</div>
+				<div class="panel-footer">
+					<div class="row">
+						<div class="col-md-6"><span class="panel-note"><i class="fa fa-clock-o"></i> Last 24 hours</span></div>
+						<div class="col-md-6 text-right"><a href="#" class="btn btn-primary">View All Purchases</a></div>
+					</div>
+				</div>
+			</div>
+			<!-- END RECENT PURCHASES -->
+		</div>
+
+	</div>
+
+</div>
+<div class="card-header">
+    @if (session('success'))
+    <div class="alert alert-info">
+        {{ session('success')}}
+    </div>
+    @endif
+    <h3> <a class="btn btn-primary" href="{{ route('kasir.index') }}">Tambah Data</a></h3>
+</div>
+@endsection
